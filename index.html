@@ -71,7 +71,7 @@ const fit=()=>{
  let cw=vw*dpr*qf,ch=vh*dpr*qf;const mp=1.3e6;if(cw*ch>mp){const f=Math.sqrt(mp/(cw*ch));cw*=f;ch*=f}
  cw=Math.max(2,Math.round(cw));ch=Math.max(2,Math.round(ch));
  if(C.width!==cw||C.height!==ch){C.width=cw;C.height=ch}
- canvasScale=Math.min(cw/W,ch/H);canvasOffsetX=(cw-W*canvasScale)/2;canvasOffsetY=(ch-H*canvasScale)/2;
+ canvasScale=Math.min(cw/W,ch/H);canvasOffsetX=Math.round((cw-W*canvasScale)/2);canvasOffsetY=Math.round((ch-H*canvasScale)/2);
  renderScale=canvasScale;X.setTransform(canvasScale,0,0,canvasScale,canvasOffsetX,canvasOffsetY);X.imageSmoothingEnabled=true;X.imageSmoothingQuality='high'};
 addEventListener('resize',fit,{passive:true});addEventListener('orientationchange',()=>setTimeout(fit,120),{passive:true});
 if(window.visualViewport)visualViewport.addEventListener('resize',fit,{passive:true});fit();
@@ -357,7 +357,7 @@ const mkc=()=>{const c=document.createElement('canvas');c.width=LW;c.height=LH;r
 const SA=new Uint8Array(LW*LH),L=mkc(),XL=L.getContext('2d',{alpha:false}),LS=mkc(),XS=LS.getContext('2d',{willReadFrequently:true});
 function lowStart(){X=XL;XL.setTransform(LW/W,0,0,LH/H,0,0);XL.imageSmoothingEnabled=false;XL.globalAlpha=1}
 function lowEnd(){const k=Math.min(6,Math.max(1,Math.ceil(C.width/LW)));if(!MID||MID.k!=k){MID=document.createElement('canvas');MID.width=LW*k;MID.height=LH*k;MID.k=k;MIDX=MID.getContext('2d',{alpha:false});MIDX.imageSmoothingEnabled=false}
- MIDX.drawImage(L,0,0,LW*k,LH*k);X=XM;X.save();X.setTransform(1,0,0,1,0,0);X.fillStyle='#000';X.fillRect(0,0,C.width,C.height);X.imageSmoothingEnabled=true;X.imageSmoothingQuality='low';X.drawImage(MID,canvasOffsetX,canvasOffsetY,W*canvasScale,H*canvasScale);X.restore()}
+ MIDX.drawImage(L,0,0,LW*k,LH*k);X=XM;X.save();X.setTransform(1,0,0,1,0,0);X.fillStyle='#090814';X.fillRect(0,0,C.width,C.height);X.imageSmoothingEnabled=true;X.imageSmoothingQuality='low';X.drawImage(MID,canvasOffsetX,canvasOffsetY,W*canvasScale,H*canvasScale);X.restore()}
 function mkSky(A,B,p){const c=mkc(),g=c.getContext('2d'),id=g.createImageData(LW,LH),d=id.data;
  for(let y=0;y<LH;y++){const t=Math.min(1,y/(LH*.78));let j=0;while(j<A.length-2&&t>A[j+1][0])j++;const u=(t-A[j][0])/(A[j+1][0]-A[j][0]),col=[0,1,2].map(k=>{const a=A[j][1][k]+(A[j+1][1][k]-A[j][1][k])*u,b=B[j][1][k]+(B[j+1][1][k]-B[j][1][k])*u;return a+(b-a)*p});
   for(let x=0;x<LW;x++){const i=(y*LW+x)*4,n=(BAY[(y&3)<<2|x&3]-7.5)*1.1;d[i]=Math.round((col[0]+n)/17)*17;d[i+1]=Math.round((col[1]+n)/17)*17;d[i+2]=Math.round((col[2]+n)/17)*17;d[i+3]=255}}
