@@ -36,6 +36,7 @@ canvas{display:block;width:100%;height:100%;background:#090814}
 #m{right:calc(10px + env(safe-area-inset-right,0px))}
 #cfg{right:calc(58px + env(safe-area-inset-right,0px))}
 #fs{right:calc(106px + env(safe-area-inset-right,0px))}
+@media (display-mode:standalone),(display-mode:fullscreen),(hover:none) and (pointer:coarse),(max-width:768px){#fs{display:block!important;visibility:visible;opacity:1;pointer-events:auto;z-index:8}}
 #settings{position:absolute;top:calc(56px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));z-index:8;display:none;flex-direction:column;gap:6px;padding:8px;background:var(--panel);box-shadow:inset 0 0 0 2px var(--gold)}
 #settings button{min-width:132px;padding:9px 12px;border:0;background:rgba(22,14,60,.8);color:#fff;font:16px "Pixelify Sans",Georgia,serif;box-shadow:inset 0 0 0 2px #d6c4ff}
 #settings button[aria-pressed="true"]{box-shadow:inset 0 0 0 3px var(--pk)}
