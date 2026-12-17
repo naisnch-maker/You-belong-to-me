@@ -36,7 +36,6 @@ canvas{display:block;width:100%;height:100%;background:#090814}
 #m{right:calc(10px + env(safe-area-inset-right,0px))}
 #cfg{right:calc(58px + env(safe-area-inset-right,0px))}
 #fs{right:calc(106px + env(safe-area-inset-right,0px))}
-@media (display-mode:standalone),(display-mode:fullscreen),(hover:none) and (pointer:coarse),(max-width:768px){#fs{display:none}}
 #settings{position:absolute;top:calc(56px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));z-index:8;display:none;flex-direction:column;gap:6px;padding:8px;background:var(--panel);box-shadow:inset 0 0 0 2px var(--gold)}
 #settings button{min-width:132px;padding:9px 12px;border:0;background:rgba(22,14,60,.8);color:#fff;font:16px "Pixelify Sans",Georgia,serif;box-shadow:inset 0 0 0 2px #d6c4ff}
 #settings button[aria-pressed="true"]{box-shadow:inset 0 0 0 3px var(--pk)}
@@ -72,10 +71,10 @@ const fit=()=>{
  let cw=vw*dpr*qf,ch=vh*dpr*qf;const mp=1.3e6;if(cw*ch>mp){const f=Math.sqrt(mp/(cw*ch));cw*=f;ch*=f}
  cw=Math.max(2,Math.round(cw));ch=Math.max(2,Math.round(ch));
  if(C.width!==cw||C.height!==ch){C.width=cw;C.height=ch}
- const mobileFill=matchMedia('(hover: none) and (pointer: coarse)').matches||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches,scale=Math.min(cw/W,ch/H);
- canvasScale=mobileFill?cw/W:scale;canvasScaleY=mobileFill?ch/H:scale;
- canvasOffsetX=mobileFill?0:Math.round((cw-W*canvasScale)/2);canvasOffsetY=mobileFill?0:Math.round((ch-H*canvasScaleY)/2);
- renderScale=canvasScale;X.setTransform(canvasScale,0,0,canvasScaleY,canvasOffsetX,canvasOffsetY);X.imageSmoothingEnabled=true;X.imageSmoothingQuality='high'};
+ const scale=Math.min(cw/W,ch/H);
+ canvasScale=scale;canvasScaleY=scale;
+ canvasOffsetX=Math.round((cw-W*scale)/2);canvasOffsetY=Math.round((ch-H*scale)/2);
+ renderScale=scale;X.setTransform(scale,0,0,scale,canvasOffsetX,canvasOffsetY);X.imageSmoothingEnabled=true;X.imageSmoothingQuality='high'};
 addEventListener('resize',fit,{passive:true});addEventListener('orientationchange',()=>setTimeout(fit,120),{passive:true});
 if(window.visualViewport)visualViewport.addEventListener('resize',fit,{passive:true});fit();
 function bloquearOrientacionHorizontal(){if(matchMedia('(hover: none) and (pointer: coarse)').matches&&screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}
