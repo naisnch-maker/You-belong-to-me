@@ -30,6 +30,7 @@ canvas{display:block;background:#000}
 #m,#fs{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));width:40px;height:40px;border:0;background:rgba(22,14,60,.7);box-shadow:inset 0 0 0 3px #d6c4ff;clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px));color:#fff;font-size:18px}
 #m{right:calc(10px + env(safe-area-inset-right,0px))}
 #fs{right:calc(58px + env(safe-area-inset-right,0px))}
+@media (hover:none) and (pointer:coarse){#fs{display:none}}
 #ch{position:absolute;left:50%;top:26%;transform:translateX(-50%);display:flex;flex-direction:column;gap:9px;width:min(82%,470px)}
 #ch button,#qb{padding:13px 18px;font:18px "Pixelify Sans",Georgia,serif;border:0;background:var(--panel);color:#fff}
 #ch button:active,#qb:active{background:#5a2d6a}
@@ -60,6 +61,7 @@ const fit=()=>{
  renderScale=cw/W;X.setTransform(cw/W,0,0,ch/H,0,0);X.imageSmoothingEnabled=true;X.imageSmoothingQuality='high'};
 addEventListener('resize',fit,{passive:true});addEventListener('orientationchange',()=>setTimeout(fit,120),{passive:true});
 if(window.visualViewport)visualViewport.addEventListener('resize',fit,{passive:true});fit();
+document.addEventListener('pointerdown',()=>{if(matchMedia('(hover: none) and (pointer: coarse)').matches&&screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})});
 /* AUDIO */
 let AC,mute=false,mus=0,mvol=.06,msI=0;
 function au(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state=='suspended')AC.resume()}
