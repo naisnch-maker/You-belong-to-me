@@ -2,6 +2,7 @@
   "name": "You Belong to Me",
   "short_name": "You Belong to Me",
   "start_url": "./index.html",
+  "display_override": ["standalone"],
   "display": "standalone",
   "orientation": "landscape",
   "background_color": "#090814",

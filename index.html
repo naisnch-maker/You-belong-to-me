@@ -105,11 +105,13 @@ function activarPantallaCompleta() {
       screen.orientation.unlock();
     }
   } else {
+    let solicitud;
     if (el.requestFullscreen) {
-      el.requestFullscreen();
+      solicitud = el.requestFullscreen();
     } else if (el.webkitRequestFullscreen) {
-      el.webkitRequestFullscreen();
+      solicitud = el.webkitRequestFullscreen();
     }
+    if (solicitud && solicitud.catch) solicitud.catch(() => {});
     if (screen.orientation && screen.orientation.lock) {
       screen.orientation.lock('landscape').catch(() => {});
     }
@@ -212,7 +214,7 @@ function finishMeeting(){const A='Nailet',e=kind>=5&&quizOK?0:1;
 /* ENTRADA */
 function tap(){if(S=='title'){if(!mus){mus=1;msI=0}S='continue';mode='title';rel()}else if(S=='continue'){mode='cinema';S='cinema';cinemaT=0;mvol=.025;rel()}else if(S=='cinema'){return}else if(S=='talk')nxt();else if(S=='end'&&T-endAt>1.5){S='cred';credT=T;rel()}else if(S=='cred'&&credDone)reset()}
 function finishCinema(){if(S!=='cinema')return;mode='play';loadLevel(0);say(INTRO)}
-C.addEventListener('pointerdown',()=>{au();if(S!='play')tap()});
+C.addEventListener('pointerdown',()=>{au();if((S=='title'||S=='continue')&&matchMedia('(hover: none) and (pointer: coarse)').matches&&!document.fullscreenElement&&!document.webkitFullscreenElement&&!document.webkitIsFullScreen)activarPantallaCompleta();if(S!='play')tap()});
 const btns=[...document.querySelectorAll('.b')],hold=new Map(),isMv=k=>k=='l'||k=='r';
 let controlMode='arrows';
 try{if(localStorage.getItem('touchControlMode')==='joystick')controlMode='joystick'}catch(error){console.warn('No se pudo leer el modo de control guardado.',error)}
